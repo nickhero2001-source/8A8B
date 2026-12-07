@@ -10,7 +10,7 @@ copyBtn.addEventListener('click',async function(){try{await navigator.clipboard.
   const openBtn=document.getElementById('openPromoVideo');
   const closeBtn=document.getElementById('closePromoVideo');
   if(!modal||!frame||!openBtn||!closeBtn) return;
-  const videoUrl='https://www.youtube-nocookie.com/embed/KEzd-89lEHI?autoplay=1&rel=0';
+  const videoUrl='https://www.youtube-nocookie.com/embed/8SVFel13r_g?autoplay=1&rel=0';
   let previousFocus=null;
   function openVideo(){
     previousFocus=document.activeElement;
