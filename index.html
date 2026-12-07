@@ -130,6 +130,24 @@ p, li { font-size: 18px; line-height: 1.95 !important; }
   .topline { font-size: 14px !important; }
 }
 
+
+/* YouTube promotional video popup */
+.video-trigger{background:#fff;color:var(--blue);border-color:#c8e3ed}
+.video-trigger:hover{background:#f1f9fc;color:var(--deep)}
+.video-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px}
+.video-modal.is-open{display:flex}
+.video-backdrop{position:absolute;inset:0;background:rgba(10,31,42,.78);backdrop-filter:blur(5px)}
+.video-dialog{position:relative;z-index:1;width:min(920px,100%);background:#fff;border:1px solid rgba(255,255,255,.6);border-radius:22px;padding:20px;box-shadow:0 28px 90px rgba(0,0,0,.35)}
+.video-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.video-kicker{font-size:11px;font-weight:850;letter-spacing:.15em;color:var(--blue)}
+.video-dialog-head h2{font-size:clamp(19px,3vw,25px);line-height:1.35;color:var(--deep);margin:3px 0 0}
+.video-close{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:#eef6f9;color:#245d77;font-size:29px;line-height:1;cursor:pointer}
+.video-close:hover{background:#dceef4}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#07151c;border-radius:13px;overflow:hidden}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.video-open{overflow:hidden}
+@media(max-width:600px){.video-modal{padding:12px}.video-dialog{padding:13px;border-radius:16px}.video-dialog-head{margin-bottom:10px}.video-close{width:38px;height:38px}}
+
 </style>
 
 <style id="contrast-fix">
@@ -160,7 +178,7 @@ p, li { font-size: 18px; line-height: 1.95 !important; }
 <div class="topline"><div class="wrap"><span>心路基金會｜專業洗衣服務・友善就業</span><span>服務個人家庭，也歡迎企業與機構洽詢合作</span></div></div>
 <header class="nav"><div class="wrap navin"><a aria-label="回到首頁" class="brand" href="#home"><span class="logo">洗</span><span>心路洗衣庇護工場<small>心路洗衣坊 × 慈佑庇護工場</small></span></a><nav aria-label="主要導覽" class="links"><a href="#services">服務項目</a><a href="#three-blues">我們相信的事</a><a href="#circular">淨零循環</a><a href="#process">服務流程</a><a href="#about">關於我們</a><a href="#contact">聯絡洽詢</a></nav><a class="btn" href="#contact">立即洽詢 <span>→</span></a></div></header>
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">CARE IN EVERY WASH</div><h1>讓乾淨，成為<br/><em>生活的日常。</em></h1><p class="lead">從日常衣物、寢具布品到企業制服與團體洗滌，以細心的服務態度，妥善照顧每一份託付。<span class="hero-blue-line" style="display:block;margin-top:12px;color:#247fa7;font-weight:750;letter-spacing:.04em">珍惜資源・專業洗滌・友善共融</span></p><div class="actions"><a class="btn" href="#services">探索洗衣服務 <span>→</span></a><a class="btn light" href="#inquiry">企業合作洽詢</a></div><div class="smallnote">個人洗衣・企業合作・衣物收送，歡迎與我們聯繫了解。</div></div><div class="hero-visual"><img alt="明亮整潔的專業洗衣設備與作業空間" class="hero-photo" src="images/hero-photo.webp"/></div></div></section><section class="three-blues" id="three-blues"><div class="wrap">
+<section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">CARE IN EVERY WASH</div><h1>讓乾淨，成為<br/><em>生活的日常。</em></h1><p class="lead">從日常衣物、寢具布品到企業制服與團體洗滌，以細心的服務態度，妥善照顧每一份託付。<span class="hero-blue-line" style="display:block;margin-top:12px;color:#247fa7;font-weight:750;letter-spacing:.04em">珍惜資源・專業洗滌・友善共融</span></p><div class="actions"><a class="btn" href="#services">探索洗衣服務 <span>→</span></a><a class="btn light" href="#inquiry">企業合作洽詢</a><button class="btn video-trigger" id="openPromoVideo" type="button" aria-haspopup="dialog" aria-controls="promoVideoDialog"><span aria-hidden="true">▶</span> 觀看宣傳影片</button></div><div class="smallnote">個人洗衣・企業合作・衣物收送，歡迎與我們聯繫了解。</div></div><div class="hero-visual"><img alt="明亮整潔的專業洗衣設備與作業空間" class="hero-photo" src="images/hero-photo.webp"/></div></div></section><section class="three-blues" id="three-blues"><div class="wrap">
 <div class="intro"><div class="eyebrow">CARE FOR PEOPLE · PLANET · EVERYDAY</div><h2>讓美好，在日常裡持續發生</h2><p>像海一樣包容，讓珍惜過的資源重新流動；<br/>像晴朗的天空，讓每一件衣物回到清新舒適；<br/>也讓每一份認真付出的心意，都有被看見、被珍惜的機會。</p></div>
 <div class="blue-cards">
 <article class="blue-card"><img alt="晴朗天空映照下的清澈海面" src="images/value-sky.webp"/><div class="copy"><div class="label">CIRCULAR CARE</div><h3>讓資源，繼續流動</h3><p>從再生包材的選用到回收循環，讓珍惜不止於一次使用，讓每一份資源都有再次發揮價值的機會。</p></div></article>
@@ -205,6 +223,14 @@ p, li { font-size: 18px; line-height: 1.95 !important; }
 <section class="section soft" id="contact"><div class="wrap"><div class="head"><div class="kicker">GET IN TOUCH</div><h2>需要洗衣服務嗎？</h2><p>無論是個人送洗，或企業長期合作，歡迎留下需求，讓我們進一步與您聯繫。</p></div><div class="contactgrid"><div class="contactcard"><h3>聯絡心路洗衣庇護工場</h3><p>心路洗衣坊 × 慈佑庇護工場</p><div class="contactitem"><span class="ic">☎</span><div><b>電話洽詢</b><small>正式上線前補入服務電話</small></div></div><div class="contactitem"><span class="ic">▣</span><div><b>LINE 官方帳號</b><small>正式上線前補入 LINE 加好友連結</small></div></div><div class="contactitem"><span class="ic">✉</span><div><b>企業合作詢價</b><small>可使用右側表單整理需求</small></div></div><div class="pending">聯絡資訊目前先保留設定位置，避免放入未確認的電話、地址或官方帳號。取得正確資料後即可補上。</div></div><div class="formcard" id="inquiry"><h3>企業合作／服務需求表單</h3><p>填寫以下資訊，網站會整理成詢價內容，方便您複製後透過 LINE 或電子郵件傳送。</p><form id="inquiryForm"><div class="formgrid"><div class="field"><label for="kind">洽詢類型 *</label><select id="kind" required=""><option value="">請選擇</option><option>個人洗衣服務</option><option>企業／機構合作</option><option>團體洗滌需求</option><option>其他服務洽詢</option></select></div><div class="field"><label for="org">公司／機構名稱</label><input id="org" placeholder="個人洽詢可免填"/></div><div class="field"><label for="person">聯絡人 *</label><input id="person" placeholder="請輸入姓名" required=""/></div><div class="field"><label for="phone">聯絡電話 *</label><input id="phone" placeholder="請輸入電話" required="" type="tel"/></div><div class="field"><label for="item">洗滌品項</label><select id="item"><option>一般衣物</option><option>床單、被套、寢具</option><option>企業制服／工作服</option><option>團體洗滌</option><option>毛巾、浴巾</option><option>其他特殊布品</option><option>多種品項</option></select></div><div class="field"><label for="frequency">預計合作頻率</label><select id="frequency"><option>單次需求</option><option>每週</option><option>每月</option><option>固定長期合作</option><option>尚未確定</option></select></div><div class="field full"><label for="details">數量、收送地點及其他需求</label><textarea id="details" placeholder="例如：每週約幾袋／幾件、所在區域、希望服務時間等"></textarea></div></div><p class="formnote">目前此表單不會直接傳送或儲存資料；送出後會產生可複製的詢價文字。正式上線時可再串接 Microsoft Forms、電子郵件或 CRM。</p><button class="btn" type="submit">整理詢價內容　→</button><div aria-live="polite" class="formmsg" id="formmsg" role="status"></div><textarea aria-label="整理後的詢價內容" id="resultText" style="display:none;width:100%;min-height:180px;margin-top:12px;border:1px solid #dce9ed;border-radius:11px;padding:12px"></textarea><button class="btn light" id="copyBtn" style="display:none;margin-top:10px" type="button">複製詢價內容</button></form></div></div></div></section>
 </main>
 <footer class="footer"><div class="wrap footerin"><div><b>心路洗衣庇護工場</b><br/><small>心路洗衣坊 × 慈佑庇護工場｜專業洗衣・友善就業</small></div><div class="footerlinks"><a href="#services">服務項目</a><a href="#circular">淨零循環</a><a href="#about">關於我們</a><a href="#contact">聯絡洽詢</a><a href="https://www.syinlu.org.tw/" rel="noopener" target="_blank">心路基金會</a></div><small>© 心路基金會</small></div></footer>
+<div class="video-modal" id="promoVideoDialog" aria-hidden="true">
+  <div class="video-backdrop" data-close-video></div>
+  <section class="video-dialog" role="dialog" aria-modal="true" aria-labelledby="videoDialogTitle">
+    <div class="video-dialog-head"><div><span class="video-kicker">GET TO KNOW US</span><h2 id="videoDialogTitle">認識心路洗衣庇護工場</h2></div><button class="video-close" type="button" id="closePromoVideo" aria-label="關閉影片視窗">×</button></div>
+    <div class="video-frame"><iframe id="promoVideoFrame" title="心路洗衣庇護工場宣傳影片" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  </section>
+</div>
+
 <div class="mobilecta"><a class="btn" href="#contact">聯絡洽詢</a><a class="btn light" href="#inquiry">填寫詢價</a></div>
 
   <script src="main.js" defer></script>
