@@ -737,7 +737,7 @@ section[id],div[id].formcard{scroll-margin-top:88px}
       <div><span class="video-kicker">GET TO KNOW US</span><h2 id="videoDialogTitle">認識心路洗衣庇護工場</h2></div>
       <button class="video-close" type="button" id="closePromoVideo" aria-label="關閉影片視窗">×</button>
     </div>
-    <div class="video-player-top"><span id="videoCount">01 / 03</span><span id="videoCurrentTitle">宣傳影片 01</span></div>
+    <div class="video-player-top"><span id="videoCount">01 / 04</span><span id="videoCurrentTitle">宣傳影片 01</span></div>
     <div class="video-frame"><iframe id="promoVideoFrame" title="心路洗衣庇護工場宣傳影片" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <div class="video-switcher" aria-label="切換影片">
       <button class="video-arrow" id="previousVideo" type="button" aria-label="播放上一部影片">‹</button>
@@ -753,6 +753,9 @@ section[id],div[id].formcard{scroll-margin-top:88px}
       </button>
       <button class="video-choice" type="button" data-video-index="2" aria-pressed="false">
         <img src="https://img.youtube.com/vi/KEzd-89lEHI/hqdefault.jpg" alt="" loading="lazy"><span><small>VIDEO 03</small><b>宣傳影片 03</b></span>
+      </button>
+      <button class="video-choice" type="button" data-video-index="3" aria-pressed="false">
+        <img src="https://img.youtube.com/vi/uymfUZaSnLI/hqdefault.jpg" alt="" loading="lazy"><span><small>VIDEO 04</small><b>宣傳影片 04</b></span>
       </button>
     </div>
     <p class="video-hint">可使用左右箭頭切換影片，也可以直接點選下方影片。</p>
@@ -837,7 +840,8 @@ if (form && result && copyBtn && msg) {
   const videos = [
     { id: '8SVFel13r_g', title: '宣傳影片 01' },
     { id: 'ygOIXidwDL0', title: '宣傳影片 02' },
-    { id: 'KEzd-89lEHI', title: '宣傳影片 03' }
+    { id: 'KEzd-89lEHI', title: '宣傳影片 03' },
+    { id: 'uymfUZaSnLI', title: '宣傳影片 04' }
   ];
   let activeIndex = 0;
   let previousFocus = null;
