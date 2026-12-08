@@ -618,6 +618,28 @@ section[id],div[id].formcard{scroll-margin-top:88px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 
+
+<style id="video-playlist-responsive">
+.video-library{width:min(980px,100%);max-height:min(92vh,900px);overflow:auto}
+.video-player-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0 2px 9px;color:#6d8792;font-size:13px;font-weight:700}
+.video-frame{aspect-ratio:16/9}
+.video-switcher{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 2px 8px}
+.video-arrow{width:42px;height:42px;border:1px solid #cfe3ea;border-radius:50%;background:#eef7fa;color:#1d6686;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.video-arrow:hover{background:#dceff5;transform:translateY(-1px)}
+.video-switch-label{font-size:13px;font-weight:750;color:#527382}
+.video-playlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.video-choice{display:flex;align-items:center;gap:10px;min-width:0;padding:8px;border:1px solid #e0edf1;border-radius:13px;background:#fff;text-align:left;cursor:pointer;color:#31586a;transition:.2s}
+.video-choice img{width:92px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#eaf3f6;flex:none}
+.video-choice span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.video-choice small{font-size:10px;letter-spacing:.1em;color:#7c9aa7}
+.video-choice b{font-size:13px;line-height:1.4}
+.video-choice.is-active{border-color:#58a8c5;background:#eff8fb;box-shadow:0 0 0 2px #d8eef5}
+.video-hint{margin:9px 2px 0;color:#8297a0;font-size:11px;line-height:1.6}
+.video-modal.is-open{overscroll-behavior:contain}
+@media(max-width:680px){.video-modal{padding:8px}.video-library{width:100%;max-height:calc(100dvh - 16px);padding:12px}.video-dialog-head h2{font-size:17px}.video-player-top{font-size:11px}.video-playlist{grid-template-columns:1fr;gap:7px}.video-choice{padding:6px}.video-choice img{width:88px}.video-choice b{font-size:12px}.video-choice small{font-size:9px}.video-arrow{width:38px;height:38px}.video-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.video-arrow,.video-choice{transition:none}}
+</style>
+
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>心路基金會｜專業洗衣服務・友善就業</span><span>服務個人家庭，也歡迎企業與機構洽詢合作</span></div></div>
@@ -710,9 +732,30 @@ section[id],div[id].formcard{scroll-margin-top:88px}
 <footer class="footer"><div class="wrap footerin"><div><b>心路洗衣庇護工場</b><br/><small>心路洗衣坊 × 慈佑庇護工場｜專業洗衣・友善就業</small></div><div class="footerlinks"><a href="#services">服務項目</a><a href="#circular">淨零循環</a><a href="#about">關於我們</a><a href="#contact">聯絡洽詢</a><a href="https://www.syinlu.org.tw/" rel="noopener" target="_blank">心路基金會</a></div><small>© 心路基金會</small></div></footer>
 <div class="video-modal" id="promoVideoDialog" aria-hidden="true">
   <div class="video-backdrop" data-close-video></div>
-  <section class="video-dialog" role="dialog" aria-modal="true" aria-labelledby="videoDialogTitle">
-    <div class="video-dialog-head"><div><span class="video-kicker">GET TO KNOW US</span><h2 id="videoDialogTitle">認識心路洗衣庇護工場</h2></div><button class="video-close" type="button" id="closePromoVideo" aria-label="關閉影片視窗">×</button></div>
+  <section class="video-dialog video-library" role="dialog" aria-modal="true" aria-labelledby="videoDialogTitle">
+    <div class="video-dialog-head">
+      <div><span class="video-kicker">GET TO KNOW US</span><h2 id="videoDialogTitle">認識心路洗衣庇護工場</h2></div>
+      <button class="video-close" type="button" id="closePromoVideo" aria-label="關閉影片視窗">×</button>
+    </div>
+    <div class="video-player-top"><span id="videoCount">01 / 03</span><span id="videoCurrentTitle">宣傳影片 01</span></div>
     <div class="video-frame"><iframe id="promoVideoFrame" title="心路洗衣庇護工場宣傳影片" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video-switcher" aria-label="切換影片">
+      <button class="video-arrow" id="previousVideo" type="button" aria-label="播放上一部影片">‹</button>
+      <span class="video-switch-label">選擇其他影片</span>
+      <button class="video-arrow" id="nextVideo" type="button" aria-label="播放下一部影片">›</button>
+    </div>
+    <div class="video-playlist" id="videoPlaylist" aria-label="影片清單">
+      <button class="video-choice is-active" type="button" data-video-index="0" aria-pressed="true">
+        <img src="https://img.youtube.com/vi/8SVFel13r_g/hqdefault.jpg" alt="" loading="lazy"><span><small>VIDEO 01</small><b>宣傳影片 01</b></span>
+      </button>
+      <button class="video-choice" type="button" data-video-index="1" aria-pressed="false">
+        <img src="https://img.youtube.com/vi/ygOIXidwDL0/hqdefault.jpg" alt="" loading="lazy"><span><small>VIDEO 02</small><b>宣傳影片 02</b></span>
+      </button>
+      <button class="video-choice" type="button" data-video-index="2" aria-pressed="false">
+        <img src="https://img.youtube.com/vi/KEzd-89lEHI/hqdefault.jpg" alt="" loading="lazy"><span><small>VIDEO 03</small><b>宣傳影片 03</b></span>
+      </button>
+    </div>
+    <p class="video-hint">可使用左右箭頭切換影片，也可以直接點選下方影片。</p>
   </section>
 </div>
 
@@ -738,5 +781,127 @@ section[id],div[id].formcard{scroll-margin-top:88px}
 
 <div class="mobilecta"><a class="btn" href="#contact">聯絡洽詢</a><a class="btn light" href="#inquiry">填寫詢價</a></div>
 
-  <script src="main.js" defer></script>
+  <script>
+// Inquiry form: format the visitor's request for copying and sending.
+const form = document.getElementById('inquiryForm');
+const result = document.getElementById('resultText');
+const copyBtn = document.getElementById('copyBtn');
+const msg = document.getElementById('formmsg');
+
+if (form && result && copyBtn && msg) {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const content = [
+      '心路洗衣庇護工場｜網站服務洽詢',
+      `洽詢類型：${v('kind')}`,
+      `公司／機構：${v('org') || '未填寫'}`,
+      `聯絡人：${v('person')}`,
+      `聯絡電話：${v('phone')}`,
+      `洗滌品項：${v('item')}`,
+      `合作頻率：${v('frequency')}`,
+      `數量、收送地點及其他需求：\n${v('details') || '未填寫'}`
+    ].join('\n');
+    result.value = content;
+    result.style.display = 'block';
+    copyBtn.style.display = 'inline-flex';
+    msg.textContent = '詢價內容已整理完成，請複製後透過官方 LINE 或電子郵件傳送。';
+  });
+
+  copyBtn.addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(result.value);
+      msg.textContent = '已複製詢價內容。';
+    } catch (err) {
+      result.focus();
+      result.select();
+      msg.textContent = '請使用裝置的複製功能複製已選取的文字。';
+    }
+  });
+}
+
+// Multi-video YouTube library. Videos load only after the visitor opens the player.
+(function () {
+  const modal = document.getElementById('promoVideoDialog');
+  const frame = document.getElementById('promoVideoFrame');
+  const openBtn = document.getElementById('openPromoVideo');
+  const closeBtn = document.getElementById('closePromoVideo');
+  const previousBtn = document.getElementById('previousVideo');
+  const nextBtn = document.getElementById('nextVideo');
+  const playlist = document.getElementById('videoPlaylist');
+  const count = document.getElementById('videoCount');
+  const currentTitle = document.getElementById('videoCurrentTitle');
+  if (!modal || !frame || !openBtn || !closeBtn || !previousBtn || !nextBtn || !playlist) return;
+
+  // The titles are neutral placeholders because the supplied YouTube links do not expose verified titles here.
+  const videos = [
+    { id: '8SVFel13r_g', title: '宣傳影片 01' },
+    { id: 'ygOIXidwDL0', title: '宣傳影片 02' },
+    { id: 'KEzd-89lEHI', title: '宣傳影片 03' }
+  ];
+  let activeIndex = 0;
+  let previousFocus = null;
+  let touchStartX = null;
+
+  function selectVideo(index, autoplay = true) {
+    activeIndex = (index + videos.length) % videos.length;
+    const video = videos[activeIndex];
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?autoplay=${autoplay ? 1 : 0}&rel=0&playsinline=1`;
+    frame.title = video.title;
+    if (count) count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(videos.length).padStart(2, '0')}`;
+    if (currentTitle) currentTitle.textContent = video.title;
+    playlist.querySelectorAll('[data-video-index]').forEach((button, i) => {
+      const selected = i === activeIndex;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
+  function openVideo() {
+    previousFocus = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('video-open');
+    selectVideo(activeIndex, true);
+    closeBtn.focus();
+  }
+
+  function closeVideo() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('video-open');
+    frame.src = ''; // stop playback when the dialog closes
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+
+  openBtn.addEventListener('click', openVideo);
+  closeBtn.addEventListener('click', closeVideo);
+  modal.querySelectorAll('[data-close-video]').forEach(el => el.addEventListener('click', closeVideo));
+  previousBtn.addEventListener('click', () => selectVideo(activeIndex - 1));
+  nextBtn.addEventListener('click', () => selectVideo(activeIndex + 1));
+  playlist.addEventListener('click', event => {
+    const button = event.target.closest('[data-video-index]');
+    if (button) selectVideo(Number(button.dataset.videoIndex));
+  });
+
+  // Swipe left/right on the player area on touch devices.
+  frame.parentElement.addEventListener('touchstart', event => {
+    if (event.changedTouches.length) touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  frame.parentElement.addEventListener('touchend', event => {
+    if (touchStartX === null || !event.changedTouches.length) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 55) selectVideo(activeIndex + (delta < 0 ? 1 : -1));
+    touchStartX = null;
+  }, { passive: true });
+
+  document.addEventListener('keydown', event => {
+    if (!modal.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closeVideo();
+    if (event.key === 'ArrowLeft') selectVideo(activeIndex - 1);
+    if (event.key === 'ArrowRight') selectVideo(activeIndex + 1);
+  });
+})();
+
+  </script>
 </body></html>
