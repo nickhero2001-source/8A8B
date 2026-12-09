@@ -766,11 +766,24 @@ p, li, .service p, .audience p, .care-step p, .circular-summary-copy p,
   .section .head p { max-width: 31em; }
   .circular-summary-copy p { max-width: 29em; }
 }
+
+/* Mobile navigation v16: native details/summary interaction, no JavaScript dependency. */
+.mobile-menu{display:none;position:relative;flex:0 0 auto;margin-left:0}
+.mobile-menu>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column;width:42px;height:42px;padding:9px;border:1px solid #d7e8ee;border-radius:12px;background:#fff;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mobile-menu>summary::-webkit-details-marker{display:none}
+.mobile-menu>summary span{display:block;width:19px;height:2px;border-radius:2px;background:#246f8d}
+.mobile-nav-panel{position:fixed;top:74px;right:15px;z-index:1001;width:min(280px,calc(100vw - 30px));padding:9px;background:#fff;border:1px solid #dcebf0;border-radius:16px;box-shadow:0 16px 38px rgba(20,65,82,.22)}
+.mobile-nav-panel a{display:flex;align-items:center;min-height:46px;padding:10px 13px;color:var(--deep);font-size:15px;font-weight:700;text-decoration:none;border-radius:10px}
+.mobile-nav-panel a+a{border-top:1px solid #edf3f5}
+.mobile-nav-panel a:active,.mobile-nav-panel a:focus-visible{background:#eff8fb}
+@media(max-width:820px){.navin{position:relative}.mobile-menu{display:block!important}.navin>.btn{margin-left:auto}}
+@media(max-width:420px){.mobile-menu>summary{width:40px;height:40px}.navin>.btn{padding:8px 10px!important;font-size:12px!important}}
+@media(min-width:821px){.mobile-menu{display:none!important}}
 </style>
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>心路基金會｜專業洗衣服務・友善就業</span><span>服務個人家庭，也歡迎企業與機構洽詢合作</span></div></div>
-<header class="nav"><div class="wrap navin"><a aria-label="回到首頁" class="brand" href="#home"><span class="logo">洗</span><span>心路洗衣庇護工場<small>心路洗衣坊 × 慈佑庇護工場</small></span></a><nav aria-label="主要導覽" class="links"><a href="#audiences">個人洗衣</a><a href="#business">企業合作</a><a href="#three-blues">我們相信的事</a><a href="#circular">淨零循環</a><a href="#process">服務流程</a><a href="#contact">聯絡洽詢</a></nav><a class="btn" href="#contact">立即洽詢 <span>→</span></a></div></header>
+<header class="nav"><div class="wrap navin"><a aria-label="回到首頁" class="brand" href="#home"><span class="logo">洗</span><span>心路洗衣庇護工場<small>心路洗衣坊 × 慈佑庇護工場</small></span></a><nav aria-label="主要導覽" class="links"><a href="#audiences">個人洗衣</a><a href="#business">企業合作</a><a href="#three-blues">我們相信的事</a><a href="#circular">淨零循環</a><a href="#process">服務流程</a><a href="#contact">聯絡洽詢</a></nav><a class="btn" href="#contact">立即洽詢 <span>→</span></a><details class="mobile-menu"><summary aria-label="開啟或關閉網站導覽"><span></span><span></span><span></span></summary><nav class="mobile-nav-panel" aria-label="手機版主要導覽"><a href="#audiences" onclick="this.closest('details.mobile-menu').open=false">個人洗衣</a><a href="#business" onclick="this.closest('details.mobile-menu').open=false">企業合作</a><a href="#three-blues" onclick="this.closest('details.mobile-menu').open=false">我們相信的事</a><a href="#circular" onclick="this.closest('details.mobile-menu').open=false">淨零循環</a><a href="#process" onclick="this.closest('details.mobile-menu').open=false">服務流程</a><a href="#contact" onclick="this.closest('details.mobile-menu').open=false">聯絡洽詢</a></nav></details></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">CARE IN EVERY WASH</div><h1>讓乾淨，成為<br/><em>生活的日常。</em></h1><p class="lead">從日常衣物，到床單、被套與寢具。用細心洗滌，照顧每天的潔淨與舒適。<span class="hero-blue-line" style="display:block;margin-top:12px;color:#247fa7;font-weight:750;letter-spacing:.04em">珍惜資源・專業洗滌・友善共融</span></p><div class="actions"><a class="btn" href="#services">探索洗衣服務 <span>→</span></a><a class="btn light" href="#inquiry">企業合作洽詢</a><button aria-controls="promoVideoDialog" aria-haspopup="dialog" class="btn video-trigger" id="openPromoVideo" type="button"><span aria-hidden="true">▶</span> 觀看宣傳影片</button></div><div class="smallnote">衣物洗滌・寢具清洗・安心照護，歡迎與我們聯繫了解。</div></div><div class="hero-visual"><img alt="明亮整潔的專業洗衣設備與作業空間" class="hero-photo" src="images/hero-photo.webp"/></div></div></section><section class="three-blues" id="three-blues"><div class="wrap">
 <div class="intro"><div class="eyebrow">CARE FOR PEOPLE · PLANET · EVERYDAY</div><h2>讓美好，在日常裡持續發生</h2><p>洗淨衣物、珍惜資源，
@@ -1050,4 +1063,5 @@ if (form && result && copyBtn && msg) {
 })();
 
   </script>
+
 </body></html>
