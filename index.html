@@ -967,6 +967,53 @@ textarea:focus-visible {
 }
 </style>
 
+
+<style id="business-list-overflow-fix-v31">
+/* Business feature: prevent the "學校" text and list items from being clipped. */
+.audience.business-feature {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  min-width: 0;
+}
+.audience.business-feature > div,
+.audience.business-feature ul,
+.audience.business-feature li {
+  min-width: 0;
+}
+.audience.business-feature ul {
+  grid-template-columns: minmax(0, 1fr) !important;
+  column-gap: 0;
+  row-gap: 7px;
+  padding-left: 20px;
+}
+.audience.business-feature li {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.75;
+}
+@media (max-width: 760px) {
+  .audience.business-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+  .audience.business-feature .audience-photo {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+  }
+  .audience.business-feature ul {
+    grid-template-columns: minmax(0, 1fr) !important;
+    margin: 0;
+    padding-left: 21px;
+  }
+  .audience.business-feature li {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>心路基金會｜專業洗衣服務・友善就業</span><span>服務個人家庭，也歡迎企業與機構洽詢合作</span></div></div>
