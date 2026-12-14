@@ -1049,6 +1049,103 @@ textarea:focus-visible {
 }
 </style>
 
+
+<style id="mobile-photo-composition-v36">
+/* Mobile photo art direction: larger, calmer image blocks with intentional crops. */
+@media (max-width:700px) {
+  /* Value cards: stop using narrow thumbnails; let each photo support its message. */
+  .blue-cards {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 16px !important;
+  }
+  .blue-card {
+    display: flex !important;
+    flex-direction: column !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+  }
+  .blue-card img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    min-height: 0 !important;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .blue-card .copy {
+    padding: 16px 18px 18px !important;
+  }
+  .blue-card h3 {
+    font-size: 18px !important;
+    margin: 4px 0 7px !important;
+  }
+  .blue-card p {
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+  }
+
+  /* Service gallery: one full-width image per row, no small cropped tiles. */
+  .photo-gallery {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 14px !important;
+    margin-top: 22px !important;
+  }
+  .photo-gallery .photo-card:last-child {
+    grid-column: auto !important;
+  }
+  .photo-card {
+    border-radius: 18px !important;
+  }
+  .photo-card img,
+  .photo-gallery .photo-card:last-child img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .photo-card figcaption {
+    padding: 11px 14px 13px !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+
+  /* Personal and enterprise photos should read as intentional wide photographs. */
+  .audience-photo,
+  .audience.business-feature .audience-photo {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 42%;
+    border-radius: 15px;
+    margin: 0 0 15px !important;
+  }
+
+  /* Avoid cropping the vehicle lettering and keep the full visual context. */
+  .business-feature .audience-photo {
+    object-position: center 50%;
+    background: #f2f7f9;
+  }
+
+  /* Quality/process imagery: preserve the photo's subject and reduce awkward crops. */
+  .quality-photo {
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 20px;
+  }
+}
+@media (max-width:390px) {
+  .blue-card .copy { padding: 14px 15px 16px !important; }
+  .photo-card figcaption { font-size: 12px !important; }
+}
+</style>
+
 </head>
 <body>
 <div class="topline"><div class="wrap"><span>心路基金會｜專業洗衣服務・友善就業</span><span>服務個人家庭，也歡迎企業與機構洽詢合作</span></div></div>
