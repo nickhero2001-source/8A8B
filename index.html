@@ -1420,7 +1420,7 @@ if (form && msg) {
       `洗滌品項：${v('item')}`,
       `合作頻率：${v('frequency')}`,
       `數量、收送地點及其他需求：${v('details') || '未填寫'}`
-    ].join('\\r\\n');
+    ].join(String.fromCharCode(13, 10));
 
     // Encode mailto header/body values as UTF-8 percent-encoded text.
     // Keep CRLF line endings for better compatibility with desktop and mobile mail clients.
